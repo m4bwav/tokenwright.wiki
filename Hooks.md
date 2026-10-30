@@ -8,8 +8,7 @@ The plugin installs a `PreToolUse` and a `PostToolUse` hook that run `tw.py hook
 
 ## What triggers them
 
-- **pre:** a `Read` with no offset and no limit of a file larger than 24,000 bytes.
-- **post:** any tool whose response, as JSON, is 20,000 characters or more.
+The pre hook fires on a `Read` with no offset and no limit of a file larger than 24,000 bytes. The post hook fires on any tool whose response, as JSON, is 20,000 characters or more.
 
 ## What the agent sees
 
