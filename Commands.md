@@ -1,0 +1,145 @@
+Every command prints plain text and exits 0, except where noted. Token counts are estimates: characters divided by four.
+
+## changed
+
+Answers "did this file change since I last read it?" so the agent can skip a re-read, or read only the diff.
+
+```sh
+python tw.py changed notes.md
+```
+
+The first time, there is no snapshot yet:
+
+```text
+new       notes.md (4 lines, ~5 tokens): no snapshot yet; read it once
+```
+
+Run it again with no change:
+
+```text
+unchanged notes.md
+all unchanged: skip the re-read
+```
+
+After the second line was changed to `TWO`:
+
+```text
+changed   notes.md (2 changed lines; diff ~15 tokens vs whole file ~5)
+  @@ -1,3 +1,3 @@
+   one
+  -two
+  +TWO
+   three
+```
+
+A path that does not exist prints `missing   nope.md` and the command still exits 0.
+
+Options:
+
+- `--snapshots DIR`: where snapshots live. Default `.tokenwright/snapshots` in the current folder, or `$TOKENWRIGHT_SNAPSHOTS`.
+- `--context N`: diff context lines.
+- `--quiet`: status lines only, no diff.
+- `--dry-run`: compare without updating the snapshot.
+
+Details the help does not say:
+
+- A file counts as unchanged when its size and modification time match the snapshot. If only the time moved, the content hash decides, and it prints `unchanged ... (touched, same content)`.
+- Files over 2,000,000 bytes get a hash but no stored copy, so a later change says `changed ... (binary or no stored copy; read it)`. Binary files say the same.
+- Every run updates the snapshot, unless `--dry-run`.
+- For a tiny file the diff can cost more than the file, as above. The line count is the number of newlines plus one, so a three-line file with a final newline shows 4 lines.
+
+## score
+
+Ranks the token sinks in a Claude Code session transcript (JSONL). With no path it reads the newest file under `~/.claude/projects`.
+
+Example on a synthetic 5-turn transcript that read a 500-line file whole on turns 1 and 3:
+
+```sh
+python tw.py score session.jsonl
+```
+
+```text
+transcript session.jsonl
+turns 5, tool calls 2; input 50, cache read 5000, cache write 500, output 100 tokens
+estimated avoidable ~3294 tokens entered context; carried on later turns as ~8784 cache-read tokens (billed at about a tenth of input)
+  whole-read             ~2196
+  repeat read            ~1098
+top sinks:
+  ~  1098  #1    whole-read             Read src/app.py whole (500 lines)
+          fix: search first (Grep -n with -C), then Read offset/limit; or readwright outline
+  ~  1098  #2    whole-read             Read src/app.py whole (500 lines)
+          fix: search first (Grep -n with -C), then Read offset/limit; or readwright outline
+  ~  1098  #2    repeat read            Read src/app.py again (2 reads)
+          fix: keep the facts from the first read, or `tw.py changed` to skip unchanged files
+```
+
+The second read appears twice, once as a whole read and once as a repeat read, so the total counts it twice. See [FAQ](FAQ#why-does-one-read-appear-twice-in-score).
+
+The sinks it looks for:
+
+| Kind | When |
+|---|---|
+| whole-read | a `Read` with no offset or limit returned 400 lines or more |
+| repeat read | the same file read again |
+| re-read after own edit | read again after the agent's own edit |
+| shell-cat | `cat`, `type` or `Get-Content` printed a whole file |
+| big-output | any other tool returned 20,000 characters or more |
+| retry | a call failed again with the same input |
+
+"Carried" is each sink multiplied by the turns left after it. An image `Read` counts as about 1,600 tokens.
+
+Options: `--top N` (how many sinks to list), `--json`.
+
+## repeats
+
+Finds shell command sequences that repeat across sessions: candidates for a script.
+
+```sh
+python tw.py repeats s0.jsonl s1.jsonl s2.jsonl --top 1
+```
+
+```text
+3 transcripts scanned; 1 sequences repeat in >= 3 sessions
+
+3 sessions, 3 steps -> script candidate (see tokenwright-script):
+    git status
+    python -m unittest discover -s tests
+    git push
+```
+
+Before comparing, it drops a leading `cd DIR &&`, and replaces quoted strings with `<s>`, numbers with `<n>` and paths with `<path>`. Only `Bash` and `PowerShell` calls count. With no paths, `--last N` scans the newest N transcripts. `--min-len`, `--max-len` and `--min-sessions` set the sequence lengths and how many sessions must share one.
+
+## skill
+
+Prices a skill, or every skill under a folder, in three parts.
+
+```sh
+python tw.py skill demo-skill
+```
+
+```text
+skill                          always on-trigger  on-demand
+demo                               10        29       1003
+always = name + description, paid by every session where the skill is listed
+
+savings, largest first:
+  ~    0  demo: references/orphan.md (~1000 tokens) is never named in SKILL.md, so the agent cannot find it on demand: link it with when to read it, or delete it
+```
+
+It flags a description over 600 characters, a body over 500 lines, code blocks of 25 lines or more, 15 or more numbered steps with no `scripts/` folder, and files over 2,000 bytes that nothing links. `--json` prints the report as JSON.
+
+## estimate
+
+```sh
+python tw.py estimate --total-only big.log notes.md
+```
+
+```text
+   10505  total (~tokens)
+```
+
+A folder is walked recursively.
+
+## hook
+
+The entry point for the plugin's hooks. It reads the hook event as JSON on stdin. See [Hooks](Hooks).
