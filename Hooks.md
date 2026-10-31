@@ -8,7 +8,7 @@ The plugin installs a `PreToolUse` and a `PostToolUse` hook that run `tw.py hook
 
 ## What triggers them
 
-The pre hook fires on a `Read` with no offset and no limit of a file larger than 24,000 bytes. The post hook fires on any tool whose response, as JSON, is 20,000 characters or more.
+The pre hook fires on a `Read` with no offset and no limit of a file larger than 24,000 bytes. The post hook warns on any tool except `Read` whose response, as JSON, is 20,000 characters or more (a big read was already warned about before it ran). Since 0.2.7 it also runs after `Read` and `Glob` and keeps a session meter: each time the session's tool output passes another 25,000 tokens it adds a note such as `tokenwright meter: ~50k tokens of tool output so far this session (most from Read, ~31k). Every later turn carries it until /compact or /clear.` `tw.py meter` prints the same count.
 
 ## What the agent sees
 

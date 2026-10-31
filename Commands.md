@@ -88,7 +88,13 @@ The sinks it looks for:
 
 "Carried" is each sink multiplied by the turns left after it. An image `Read` counts as about 1,600 tokens.
 
-Options: `--top N` (how many sinks to list), `--json`.
+Options: `--top N` (how many sinks to list), `--json` (includes `waste_per_100_calls`), `--compare N`.
+
+`--compare N` (0.2.7) scores the newest N other transcripts in the same project folder, skips those with fewer than 10 tool calls, and adds one line: this session's estimated waste per 100 tool calls next to the best and the median of those sessions.
+
+```text
+compare: ~6171 waste tokens per 100 calls; best of 16 past sessions here ~0 (2cd2f88d-....jsonl), median ~8449
+```
 
 ## repeats
 
@@ -169,6 +175,20 @@ WARN  ST019 radar-sweep: description is 0.63 similar to feed-scan and has no bou
 ```
 
 `apply` writes a checked description and keeps a backup under `~/.skill-tidy/backups/`; when that folder cannot be written, the backup goes beside the file as `SKILL.md.bak-<time>`. The state folder keeps its skill-tidy name so parking lots made with skill-tidy keep working.
+
+## meter
+
+Added in 0.2.7. Prints the tool output the post hook has counted for a session, short enough for a status line. With no argument it reads the most recent session. It stays at `tw ~0k` unless `TOKENWRIGHT_HOOKS` is set, because only the hook counts.
+
+```sh
+python tw.py meter
+```
+
+```text
+tw ~30k
+```
+
+The counts live in `tokenwright-meter/` under the system temp folder, one small JSON file per session; set `TOKENWRIGHT_METER_DIR` to move them.
 
 ## hook
 

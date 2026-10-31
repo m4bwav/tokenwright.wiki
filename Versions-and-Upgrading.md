@@ -1,3 +1,9 @@
+## 0.2.7 (2026-10-31)
+
+- `tw.py meter` and a hook meter note every 25k tokens of tool output. The post hook now also runs after `Read` and `Glob`.
+- `tw.py score --compare N`: this session against the best and median of the newest N past sessions in the same project.
+- Shorter skill descriptions; the eval log fixture is generated instead of stored. Nothing to change when upgrading.
+
 ## 0.2.6 (2026-10-31)
 
 Two new habits (put must-follow rules at the edges of a long prompt, place a fact by how often it is needed) and a result-caching lever in levers.md, from AI Engineering. Nothing to change when upgrading.
