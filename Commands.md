@@ -84,6 +84,7 @@ The sinks it looks for:
 | big-output | any other tool returned 20,000 characters or more |
 | retry | a call failed again with the same input |
 | poll | the same shell command ran a third time or more |
+| debug-loop | three failed calls in a row to one tool (once per streak) |
 
 "Carried" is each sink multiplied by the turns left after it. An image `Read` counts as about 1,600 tokens.
 

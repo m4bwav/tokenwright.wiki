@@ -21,7 +21,7 @@ python tw.py --version
 ```
 
 ```text
-0.2.4
+0.2.5
 ```
 
 Try `estimate` before you load a big file:

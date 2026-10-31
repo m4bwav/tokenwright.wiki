@@ -1,3 +1,7 @@
+## 0.2.5 (2026-10-31)
+
+- `tw.py score` gains the `debug-loop` kind: three failed calls in a row to one tool.
+
 ## 0.2.4 (2026-10-30)
 
 - `tw.py score` gains the `poll` kind: the third and later run of one exact shell command.
