@@ -1,3 +1,7 @@
+## 0.2.8 (2026-10-31)
+
+- Fix: `tw.py score` counts a repeated tool record once; a transcript that wrote one tool result twice no longer lists its sink twice. Nothing to change when upgrading.
+
 ## 0.2.7 (2026-10-31)
 
 - `tw.py meter` and a hook meter note every 25k tokens of tool output. The post hook now also runs after `Read` and `Glob`.
