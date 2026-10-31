@@ -1,3 +1,7 @@
+## 0.2.6 (2026-10-31)
+
+Two new habits (put must-follow rules at the edges of a long prompt, place a fact by how often it is needed) and a result-caching lever in levers.md, from AI Engineering. Nothing to change when upgrading.
+
 ## 0.2.5 (2026-10-31)
 
 - `tw.py score` gains the `debug-loop` kind: three failed calls in a row to one tool.
