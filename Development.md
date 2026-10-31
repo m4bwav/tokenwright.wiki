@@ -1,6 +1,6 @@
 ## Layout
 
-- `skills/`: the three skills. `skills/tokenwright/scripts/tw.py` is the CLI.
+- `skills/`: the four skills. `skills/tokenwright/scripts/tw.py` is the CLI; `skills/tokenwright-catalog/scripts/tidy.py` is the catalog CLI, tested in `tests/test_tidy.py`.
 - `hooks/hooks.json`: wires `tw.py hook`.
 - `tests/`: unit tests on synthetic transcripts. Never commit a real one.
 - `scripts/budget.py`: checks the plugin stays cheap.

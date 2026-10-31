@@ -140,6 +140,36 @@ python tw.py estimate --total-only big.log notes.md
 
 A folder is walked recursively.
 
+## catalog
+
+Forwards everything after `catalog` to `skills/tokenwright-catalog/scripts/tidy.py`. Added in 0.2.0. Its commands: `scan`, `lint`, `conflicts`, `triggers`, `check`, `apply`, `sections`, `split`, `park`, `unpark`, `parked`, `budget`, `usage`, `offload`, `startup`, `harvest`, `version`. Each takes `--agent claude|codex|copilot|cursor|all`, `--project PATH` and `--json`.
+
+With two user skills whose descriptions overlap:
+
+```sh
+python tw.py catalog conflicts
+```
+
+```text
+1 pairs at TF-IDF cosine >= 0.45 among 2 listed skills (0.65+ near-duplicate)
+0.63 feed-scan ~ radar-sweep
+     shared words: feed, articl, databas, trend, note, news, summarise, track
+     boundary for feed-scan: To sweep news feeds every morning for articles about databases, use radar-sweep.
+     boundary for radar-sweep: To collect articles from news feeds about databases, use feed-scan.
+```
+
+```sh
+python tw.py catalog lint
+```
+
+```text
+WARN  ST019 feed-scan: description is 0.63 similar to radar-sweep and has no boundary clause; end with one short 'Not for <their job> (that is radar-sweep)'
+WARN  ST019 radar-sweep: description is 0.63 similar to feed-scan and has no boundary clause; end with one short 'Not for <their job> (that is feed-scan)'
+2 skills checked; 2 findings at warn or above
+```
+
+`apply` writes a checked description and keeps a backup under `~/.skill-tidy/backups/`; when that folder cannot be written, the backup goes beside the file as `SKILL.md.bak-<time>`. The state folder keeps its skill-tidy name so parking lots made with skill-tidy keep working.
+
 ## hook
 
 The entry point for the plugin's hooks. It reads the hook event as JSON on stdin. See [Hooks](Hooks).

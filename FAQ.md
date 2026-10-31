@@ -8,7 +8,7 @@ A token that enters the context early is sent again on every later turn, as a ca
 
 ## Why does one read appear twice in score?
 
-In 0.1.0, a second whole read of a large file is listed both as `whole-read` and as `repeat read`, and both go into the total. The example on [Commands](Commands#score) shows it. Read the total as an upper bound.
+In 0.1.0 and 0.2.0, a second whole read of a large file is listed both as `whole-read` and as `repeat read`, and both go into the total. The example on [Commands](Commands#score) shows it. Read the total as an upper bound.
 
 ## Does score read my transcripts anywhere else?
 
