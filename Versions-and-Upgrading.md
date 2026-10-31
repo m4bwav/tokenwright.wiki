@@ -1,3 +1,7 @@
+## 0.2.4 (2026-10-30)
+
+- `tw.py score` gains the `poll` kind: the third and later run of one exact shell command.
+
 ## 0.2.3 (2026-10-30)
 
 Three new habits (cut the always-loaded load instead of leaning on compaction, let a check finish before the next edit, brief a subagent with the purpose and a size), a leverage ranking for fixes in levers.md and a shouted-rules check in tokenwright-skills, from Thinking in Systems. Nothing to change when upgrading.

@@ -83,6 +83,7 @@ The sinks it looks for:
 | shell-cat | `cat`, `type` or `Get-Content` printed a whole file |
 | big-output | any other tool returned 20,000 characters or more |
 | retry | a call failed again with the same input |
+| poll | the same shell command ran a third time or more |
 
 "Carried" is each sink multiplied by the turns left after it. An image `Read` counts as about 1,600 tokens.
 
