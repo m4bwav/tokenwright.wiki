@@ -1,6 +1,12 @@
+## 0.2.1 (2026-10-30)
+
+Fixes the two known issues of 0.1.0: `score` counts a second whole read once, as a repeat read, and `changed` reports the right line count for a file that ends in a newline.
+
+Upgrading from 0.2.0: update the plugin. Totals from `score` drop for sessions that read a big file whole more than once.
+
 ## 0.2.0 (2026-10-30)
 
-skill-tidy is folded in as a fourth skill, `tokenwright-catalog`, and `tw.py catalog` forwards to its `tidy.py`. `apply` now keeps its backup beside the file when the state folder is read-only. The known issues of 0.1.0 are still open.
+skill-tidy is folded in as a fourth skill, `tokenwright-catalog`, and `tw.py catalog` forwards to its `tidy.py`. `apply` now keeps its backup beside the file when the state folder is read-only. The known issues of 0.1.0 are still open (fixed in 0.2.1).
 
 Upgrading from 0.1.0: update the plugin. Nothing else changes.
 
@@ -16,7 +22,7 @@ Parked skills and backups in `~/.skill-tidy` keep working. With both plugins ins
 
 The first release: the three skills, `tw.py` with six commands, and the two hooks, off by default. Nothing to upgrade from.
 
-Known issues in 0.1.0:
+Known issues in 0.1.0, fixed in 0.2.1:
 
 - `score` counts a second whole read twice ([FAQ](FAQ#why-does-one-read-appear-twice-in-score)).
 - `changed` reports one line more than a file with a final newline has.

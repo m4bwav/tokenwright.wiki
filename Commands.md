@@ -11,7 +11,7 @@ python tw.py changed notes.md
 The first time, there is no snapshot yet:
 
 ```text
-new       notes.md (4 lines, ~5 tokens): no snapshot yet; read it once
+new       notes.md (3 lines, ~5 tokens): no snapshot yet; read it once
 ```
 
 Run it again with no change:
@@ -46,7 +46,7 @@ Details the help does not say:
 - A file counts as unchanged when its size and modification time match the snapshot. If only the time moved, the content hash decides, and it prints `unchanged ... (touched, same content)`.
 - Files over 2,000,000 bytes get a hash but no stored copy, so a later change says `changed ... (binary or no stored copy; read it)`. Binary files say the same.
 - Every run updates the snapshot, unless `--dry-run`.
-- For a tiny file the diff can cost more than the file, as above. The line count is the number of newlines plus one, so a three-line file with a final newline shows 4 lines.
+- For a tiny file the diff can cost more than the file, as above. Before 0.2.1 the line count was one too high for a file ending in a newline.
 
 ## score
 
@@ -61,25 +61,23 @@ python tw.py score session.jsonl
 ```text
 transcript session.jsonl
 turns 5, tool calls 2; input 50, cache read 5000, cache write 500, output 100 tokens
-estimated avoidable ~3294 tokens entered context; carried on later turns as ~8784 cache-read tokens (billed at about a tenth of input)
-  whole-read             ~2196
+estimated avoidable ~2196 tokens entered context; carried on later turns as ~6588 cache-read tokens (billed at about a tenth of input)
+  whole-read             ~1098
   repeat read            ~1098
 top sinks:
   ~  1098  #1    whole-read             Read src/app.py whole (500 lines)
-          fix: search first (Grep -n with -C), then Read offset/limit; or readwright outline
-  ~  1098  #2    whole-read             Read src/app.py whole (500 lines)
           fix: search first (Grep -n with -C), then Read offset/limit; or readwright outline
   ~  1098  #2    repeat read            Read src/app.py again (2 reads)
           fix: keep the facts from the first read, or `tw.py changed` to skip unchanged files
 ```
 
-The second read appears twice, once as a whole read and once as a repeat read, so the total counts it twice. See [FAQ](FAQ#why-does-one-read-appear-twice-in-score).
+The second read counts once, as a repeat read. Before 0.2.1 it was also listed as a whole read and counted twice.
 
 The sinks it looks for:
 
 | Kind | When |
 |---|---|
-| whole-read | a `Read` with no offset or limit returned 400 lines or more |
+| whole-read | the first `Read` of a file with no offset or limit returned 400 lines or more |
 | repeat read | the same file read again |
 | re-read after own edit | read again after the agent's own edit |
 | shell-cat | `cat`, `type` or `Get-Content` printed a whole file |
@@ -153,7 +151,7 @@ python tw.py catalog conflicts
 ```text
 1 pairs at TF-IDF cosine >= 0.45 among 2 listed skills (0.65+ near-duplicate)
 0.63 feed-scan ~ radar-sweep
-     shared words: feed, articl, databas, trend, note, news, summarise, track
+     shared words: feed, track, news, articl, databas, note, summarise, trend
      boundary for feed-scan: To sweep news feeds every morning for articles about databases, use radar-sweep.
      boundary for radar-sweep: To collect articles from news feeds about databases, use feed-scan.
 ```
