@@ -1,3 +1,7 @@
+## 0.2.2 (2026-10-30)
+
+Six new habits in the catalogue (set the stop rule first, bisect instead of scanning, read the error you have, change approach after two misses, sample before a sweep, wait with a deadline), from The Pragmatic Programmer and Algorithms to Live By. `tidy.py conflicts` prints shared words in a stable order. Nothing to change when upgrading.
+
 ## 0.2.1 (2026-10-30)
 
 Fixes the two known issues of 0.1.0: `score` counts a second whole read once, as a repeat read, and `changed` reports the right line count for a file that ends in a newline.
