@@ -1,3 +1,7 @@
+## 0.2.3 (2026-10-30)
+
+Three new habits (cut the always-loaded load instead of leaning on compaction, let a check finish before the next edit, brief a subagent with the purpose and a size), a leverage ranking for fixes in levers.md and a shouted-rules check in tokenwright-skills, from Thinking in Systems. Nothing to change when upgrading.
+
 ## 0.2.2 (2026-10-30)
 
 Six new habits in the catalogue (set the stop rule first, bisect instead of scanning, read the error you have, change approach after two misses, sample before a sweep, wait with a deadline), from The Pragmatic Programmer and Algorithms to Live By. `tidy.py conflicts` prints shared words in a stable order. Nothing to change when upgrading.
