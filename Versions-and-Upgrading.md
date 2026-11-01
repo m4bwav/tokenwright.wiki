@@ -1,6 +1,6 @@
 ## 0.2.12 (2026-11-01)
 
-Docs only. New habits: hand over deltas (a diff, the changed facts) instead of snapshots, and keep a state capsule (HANDOFF.md). Extended: quiet modes for test and build runners, start effort low and raise it on a failed check, a stop rule that says when to ask the user, a subagent brief that names its output file and proof. No upgrade steps.
+- Docs: new habits hand over deltas (a diff, the changed facts) instead of snapshots, and keep a state capsule (HANDOFF.md). Extended: quiet modes for test and build runners, start effort low and raise it on a failed check, a stop rule that says when to ask the user, a subagent brief that names its output file and proof. Nothing to change when upgrading.
 
 ## 0.2.11 (2026-11-01)
 
