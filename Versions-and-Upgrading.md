@@ -1,3 +1,7 @@
+## 0.2.11 (2026-11-01)
+
+- Fix: the hook meter counts an image `Read` at its token cost (about 1.6k) instead of the length of its base64, so one screenshot no longer adds ~170k to the meter. Nothing to change when upgrading.
+
 ## 0.2.10 (2026-11-01)
 
 Docs only. New habits: mention a line range (`@file#5-10`) instead of a whole file, queue follow-ups while Claude works. levers.md gains a formatter and failures-only lint hook section, what an `@file` mention loads, LSP plugins, and search over RAG for code. Output price ratio stated as exactly 5x.
