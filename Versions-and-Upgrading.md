@@ -1,3 +1,7 @@
+## 0.2.10 (2026-11-01)
+
+Docs only. New habits: mention a line range (`@file#5-10`) instead of a whole file, queue follow-ups while Claude works. levers.md gains a formatter and failures-only lint hook section, what an `@file` mention loads, LSP plugins, and search over RAG for code. Output price ratio stated as exactly 5x.
+
 ## 0.2.9 (2026-10-31)
 
 Docs only. `references/levers.md` gains a Subagents section: delegating keeps the main context small but raises total tokens (cold start, no shared cache, 5-minute TTL); it pays on big reads with small answers and loses on small lookups and coupled work. Brief with a length cap; return a file path for big results.
