@@ -1,3 +1,7 @@
+## 0.2.9 (2026-10-31)
+
+Docs only. `references/levers.md` gains a Subagents section: delegating keeps the main context small but raises total tokens (cold start, no shared cache, 5-minute TTL); it pays on big reads with small answers and loses on small lookups and coupled work. Brief with a length cap; return a file path for big results.
+
 ## 0.2.8 (2026-10-31)
 
 - Fix: `tw.py score` counts a repeated tool record once; a transcript that wrote one tool result twice no longer lists its sink twice. Nothing to change when upgrading.
