@@ -1,3 +1,7 @@
+## 0.2.12 (2026-11-01)
+
+Docs only. New habits: hand over deltas (a diff, the changed facts) instead of snapshots, and keep a state capsule (HANDOFF.md). Extended: quiet modes for test and build runners, start effort low and raise it on a failed check, a stop rule that says when to ask the user, a subagent brief that names its output file and proof. No upgrade steps.
+
 ## 0.2.11 (2026-11-01)
 
 - Fix: the hook meter counts an image `Read` at its token cost (about 1.6k) instead of the length of its base64, so one screenshot no longer adds ~170k to the meter. Nothing to change when upgrading.
