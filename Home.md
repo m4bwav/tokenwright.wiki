@@ -13,3 +13,7 @@ Every token in an agent's context is sent again on each later turn. A file read 
 - [Getting started](Getting-Started): install it and run your first command.
 - [Commands](Commands): every `tw.py` command, with real output.
 - [FAQ](FAQ): what the numbers mean and what they do not.
+
+## Works with
+
+Which other plugins pair with this one, and what each pair gives you: [Works with](Works-With).

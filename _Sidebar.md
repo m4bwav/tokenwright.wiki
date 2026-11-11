@@ -6,6 +6,7 @@ Using it
 - [Commands](Commands)
 - [Hooks](Hooks)
 - [Skills](Skills)
+- [Works with](Works-With)
 - [FAQ](FAQ)
 
 The releases
