@@ -4,6 +4,7 @@
 - `hooks/hooks.json`: wires `tw.py hook`.
 - `tests/`: unit tests on synthetic transcripts. Never commit a real one.
 - `scripts/budget.py`: checks the plugin stays cheap.
+- `skills/tokenwright/harvest.json`: the sources a technique harvest scans for this plugin. Data only.
 
 ## Checks
 

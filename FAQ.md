@@ -14,6 +14,10 @@ It no longer does. In 0.1.0 and 0.2.0 a second whole read of a large file was li
 
 No. It reads the JSONL file on disk and prints to the terminal. Nothing is sent anywhere.
 
+## Does note store my guess anywhere?
+
+No. `tw.py note` prints `noted` and exits. The only record is the command line in the session transcript on disk.
+
 ## Do the hooks slow anything down?
 
 With `TOKENWRIGHT_HOOKS` unset, each hook starts Python and exits at once. Not measured.

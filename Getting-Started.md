@@ -21,7 +21,7 @@ python tw.py --version
 ```
 
 ```text
-0.2.5
+0.3.2
 ```
 
 Try `estimate` before you load a big file:
@@ -40,5 +40,5 @@ The count is characters divided by four. It ranks costs; it is not a bill.
 
 ## Next
 
-- [Commands](Commands) for the other five commands.
+- [Commands](Commands) for the other commands.
 - [Hooks](Hooks) to turn on the warnings.

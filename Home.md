@@ -5,7 +5,7 @@ Every token in an agent's context is sent again on each later turn. A file read 
 ## What it ships
 
 - **Four skills.** `tokenwright` holds the habits, the levers and a waste vocabulary. `tokenwright-script` turns a repeating or solved job into a script. `tokenwright-skills` reviews a skill or plugin for token cost. `tokenwright-catalog` (formerly skill-tidy) lints and de-conflicts the whole skill catalog and parks rarely used skills. See [Skills](Skills).
-- **`tw.py`.** One standard-library Python file with seven commands: `changed`, `score`, `repeats`, `skill`, `estimate`, `catalog` and `hook`. `catalog` forwards to `tidy.py`. See [Commands](Commands).
+- **`tw.py`.** One standard-library Python file with nine commands: `changed`, `score`, `repeats`, `skill`, `estimate`, `catalog`, `hook`, `meter` and `note`. `catalog` forwards to `tidy.py`. See [Commands](Commands).
 - **Two hooks, off by default.** They warn about, or block, whole reads of large files and very large tool output. See [Hooks](Hooks).
 
 ## Where to start

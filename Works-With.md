@@ -1,5 +1,3 @@
-# Works with
-
 tokenwright measures what skills and sessions cost and suggests what to trim. It links to the plugins that already do part of that job and doesn't copy them.
 
 ## readwright

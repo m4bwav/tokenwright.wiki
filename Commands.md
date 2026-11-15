@@ -92,6 +92,7 @@ Options: `--top N` (how many sinks to list), `--json` (includes `waste_per_100_c
 
 `--compare N` (0.2.7) scores the newest N other transcripts in the same project folder, skips those with fewer than 10 tool calls, and adds one line: this session's estimated waste per 100 tool calls next to the best and the median of those sessions.
 
+<!-- outputs: skip (taken from a real project's sessions, which the verify script does not have) -->
 ```text
 compare: ~6171 waste tokens per 100 calls; best of 16 past sessions here ~0 (2cd2f88d-....jsonl), median ~8449
 ```
@@ -159,7 +160,7 @@ python tw.py catalog conflicts
 ```text
 1 pairs at TF-IDF cosine >= 0.45 among 2 listed skills (0.65+ near-duplicate)
 0.63 feed-scan ~ radar-sweep
-     shared words: feed, track, news, articl, databas, note, summarise, trend
+     shared words: feed, articl, databas, news, note, summarise, track, trend
      boundary for feed-scan: To sweep news feeds every morning for articles about databases, use radar-sweep.
      boundary for radar-sweep: To collect articles from news feeds about databases, use feed-scan.
 ```
@@ -174,6 +175,21 @@ WARN  ST019 radar-sweep: description is 0.63 similar to feed-scan and has no bou
 2 skills checked; 2 findings at warn or above
 ```
 
+`budget` compares the skill listing with each agent's limit. For Claude Code the limit is 1% of the context window, in characters. Since 0.3.2 a positive whole number in `SLASH_COMMAND_TOOL_CHAR_BUDGET` replaces it. The variable is read from the environment, then from the `env` block of Claude Code's `settings.json`. The output names where the limit came from. With one user skill and the variable set to 30000:
+
+```sh
+python tw.py catalog budget
+```
+
+<!-- outputs: skip (run by hand against 0.3.2 with a one-skill config folder; not in the saved verify output) -->
+```text
+1 skills listed, 67 chars (~17 tokens) of listing, window 200.0K
+claude: budget 30.0K chars (SLASH_COMMAND_TOOL_CHAR_BUDGET) -> within (skillListingBudgetFraction 0.01 of the window; over it, least-used descriptions are dropped (names stay))
+codex:  53 of 4.0K tokens -> within (2% of the window in tokens, or 8,000 chars when unknown; each line's file path counts; descriptions are shortened first, then skills omitted)
+```
+
+Without the variable the second line starts `claude: budget 2.0K chars (1% of the window)`. `--window N` sets the context window in tokens (default 200000).
+
 `apply` writes a checked description and keeps a backup under `~/.skill-tidy/backups/`; when that folder cannot be written, the backup goes beside the file as `SKILL.md.bak-<time>`. The state folder keeps its skill-tidy name so parking lots made with skill-tidy keep working.
 
 ## meter
@@ -184,11 +200,27 @@ Added in 0.2.7. Prints the tool output the post hook has counted for a session, 
 python tw.py meter
 ```
 
+<!-- outputs: skip (needs a session counted by the hook; a run with no counts printed tw ~0k) -->
 ```text
 tw ~30k
 ```
 
 The counts live in `tokenwright-meter/` under the system temp folder, one small JSON file per session; set `TOKENWRIGHT_METER_DIR` to move them.
+
+## note
+
+Added in 0.3.0. The agent runs it once, at the end of a session where tokenwright changed what it did. It records why, how and a rough guess of the tokens saved.
+
+```sh
+python tw.py note --saved 12k --why "log was 9,000 lines" --how "grep, then read 40 lines"
+```
+
+<!-- outputs: skip (run by hand against 0.3.2; not in the saved verify output) -->
+```text
+noted
+```
+
+It stores nothing and sends nothing. The command line stays in the session transcript, and a cost report can read it from there. All three options are optional and none is checked: `--saved lots` also prints `noted` and exits 0. Skip the command when tokenwright did nothing.
 
 ## hook
 

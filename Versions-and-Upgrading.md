@@ -1,3 +1,51 @@
+## 0.3.2 (2026-11-14)
+
+- `tw.py catalog budget` honours `SLASH_COMMAND_TOOL_CHAR_BUDGET`. Before, the override was ignored and `budget` could report the listing as over at 1% of the window. The output now names the source of the limit. See [Commands](Commands#catalog). Nothing to change when upgrading.
+
+## 0.3.1 (2026-11-11)
+
+- Docs: a new habit, pass data between steps by file path. Pasted data costs its tokens once as output and again as the next call's input. The saving is not measured here. Nothing to change when upgrading.
+
+## 0.3.0 (2026-11-11)
+
+- New command [`tw.py note`](Commands#note): the agent's why, how and tokens-saved guess for a session. It stores nothing; cost reports read the command line from the transcript. Nothing to change when upgrading.
+
+A data file, `skills/tokenwright/harvest.json`, was added on 2026-11-10 without a version change. It lists the sources a technique harvest scans for this plugin.
+
+## 0.2.20 (2026-11-08)
+
+Docs only. levers.md: brief a reasoning model without step-by-step or role text.
+
+## 0.2.19 (2026-11-05)
+
+Ships a tokenwright-catalog text refresh that installed copies lacked: a rewrite states what the skill excludes, and a removal test is named. No command changed.
+
+## 0.2.18 (2026-11-05)
+
+Docs only. levers.md: a per-request model router can lose the prompt cache.
+
+## 0.2.17 (2026-11-05)
+
+Docs only. tokenwright-script: a script never hides a failure from the agent.
+
+## 0.2.16 (2026-11-03)
+
+Docs only. levers.md: select sentences up to a word budget before summarising, with no model call.
+
+## 0.2.15 (2026-11-03)
+
+Docs only. levers.md: drop copies and off-topic passages from retrieved text, reuse earlier results, and use a summary or graph index for whole-corpus questions.
+
+## 0.2.14 (2026-11-02)
+
+Docs only. levers.md: return the top few reranked results, search small and read around the hits.
+
+## 0.2.13 (2026-11-02)
+
+Docs only. habits.md: read the biggest part that fits the budget. levers.md: keep fewer tools in view, summarise up the tree.
+
+Nothing to change when upgrading to any of 0.2.13 to 0.2.20.
+
 ## 0.2.12 (2026-11-01)
 
 - Docs: new habits hand over deltas (a diff, the changed facts) instead of snapshots, and keep a state capsule (HANDOFF.md). Extended: quiet modes for test and build runners, start effort low and raise it on a failed check, a stop rule that says when to ask the user, a subagent brief that names its output file and proof. Nothing to change when upgrading.
