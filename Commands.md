@@ -11,7 +11,7 @@ python tw.py changed notes.md
 The first time, there is no snapshot yet:
 
 ```text
-new       notes.md (3 lines, ~5 tokens): no snapshot yet; read it once
+new       notes.md (3 lines, ~8 tokens): no snapshot yet; read it once
 ```
 
 Run it again with no change:
@@ -24,7 +24,7 @@ all unchanged: skip the re-read
 After the second line was changed to `TWO`:
 
 ```text
-changed   notes.md (2 changed lines; diff ~15 tokens vs whole file ~5)
+changed   notes.md (2 changed lines; diff ~26 tokens vs whole file ~8)
   @@ -1,3 +1,3 @@
    one
   -two
@@ -50,7 +50,9 @@ Details the help does not say:
 
 ## score
 
-Ranks the token sinks in a Claude Code session transcript (JSONL). With no path it reads the newest file under `~/.claude/projects`.
+Ranks the token sinks in a Claude Code session transcript (JSONL). With no path it reads the newest file under `~/.claude/projects`. Since 0.3.3 it also reads the session's subagent transcripts (`<session>/subagents/`), tags their sinks, and adds a usage line for them; `--no-subagents` scores the main transcript only. Since 0.3.4 it also reads a GitHub Copilot CLI session's `events.jsonl`.
+
+Token figures are characters divided by 2.3 since 0.3.8, the rate measured on current models' tool output. Before, they were characters divided by 4, which showed every sink about 75% too small.
 
 Example on a synthetic 5-turn transcript that read a 500-line file whole on turns 1 and 3:
 
@@ -61,13 +63,13 @@ python tw.py score session.jsonl
 ```text
 transcript session.jsonl
 turns 5, tool calls 2; input 50, cache read 5000, cache write 500, output 100 tokens
-estimated avoidable ~2196 tokens entered context; carried on later turns as ~6588 cache-read tokens (billed at about a tenth of input)
-  whole-read             ~1098
-  repeat read            ~1098
+estimated avoidable ~3818 tokens entered context; carried on later turns as ~11454 cache-read tokens (billed at 0.1x input or less: 0.05x Opus and Sonnet 5.5, 0.025x Fable 5.x)
+  whole-read             ~1909
+  repeat read            ~1909
 top sinks:
-  ~  1098  #1    whole-read             Read src/app.py whole (500 lines)
+  ~  1909  #1    whole-read             Read src/app.py whole (500 lines)
           fix: search first (Grep -n with -C), then Read offset/limit; or readwright outline
-  ~  1098  #2    repeat read            Read src/app.py again (2 reads)
+  ~  1909  #2    repeat read            Read src/app.py again (2 reads)
           fix: keep the facts from the first read, or `tw.py changed` to skip unchanged files
 ```
 
@@ -88,11 +90,11 @@ The sinks it looks for:
 
 "Carried" is each sink multiplied by the turns left after it. An image `Read` counts as about 1,600 tokens.
 
-Options: `--top N` (how many sinks to list), `--json` (includes `waste_per_100_calls`), `--compare N`.
+Options: `--top N` (how many sinks to list), `--json` (includes `waste_per_100_calls`), `--no-subagents`, `--compare N`.
 
 `--compare N` (0.2.7) scores the newest N other transcripts in the same project folder, skips those with fewer than 10 tool calls, and adds one line: this session's estimated waste per 100 tool calls next to the best and the median of those sessions.
 
-<!-- outputs: skip (taken from a real project's sessions, which the verify script does not have) -->
+<!-- outputs: skip (taken from a real project's sessions with 0.2.7, which the verify script does not have; 0.3.8 and later print figures about 1.7 times larger) -->
 ```text
 compare: ~6171 waste tokens per 100 calls; best of 16 past sessions here ~0 (2cd2f88d-....jsonl), median ~8449
 ```
@@ -126,11 +128,11 @@ python tw.py skill demo-skill
 
 ```text
 skill                          always on-trigger  on-demand
-demo                               10        29       1003
+demo                               17        50       1744
 always = name + description, paid by every session where the skill is listed
 
 savings, largest first:
-  ~    0  demo: references/orphan.md (~1000 tokens) is never named in SKILL.md, so the agent cannot find it on demand: link it with when to read it, or delete it
+  ~    0  demo: references/orphan.md (~1740 tokens) is never named in SKILL.md, so the agent cannot find it on demand: link it with when to read it, or delete it
 ```
 
 It flags a description over 600 characters, a body over 500 lines, code blocks of 25 lines or more, 15 or more numbered steps with no `scripts/` folder, and files over 2,000 bytes that nothing links. `--json` prints the report as JSON.
@@ -142,7 +144,7 @@ python tw.py estimate --total-only big.log notes.md
 ```
 
 ```text
-   10505  total (~tokens)
+   18269  total (~tokens)
 ```
 
 A folder is walked recursively.
@@ -181,9 +183,9 @@ WARN  ST019 radar-sweep: description is 0.63 similar to feed-scan and has no bou
 python tw.py catalog budget
 ```
 
-<!-- outputs: skip (run by hand against 0.3.2 with a one-skill config folder; not in the saved verify output) -->
+<!-- outputs: skip (run by hand against 0.3.2 with a one-skill config folder, token figure recomputed at 2.3 chars a token for 0.3.12; not in the saved verify output) -->
 ```text
-1 skills listed, 67 chars (~17 tokens) of listing, window 200.0K
+1 skills listed, 67 chars (~30 tokens) of listing, window 200.0K
 claude: budget 30.0K chars (SLASH_COMMAND_TOOL_CHAR_BUDGET) -> within (skillListingBudgetFraction 0.01 of the window; over it, least-used descriptions are dropped (names stay))
 codex:  53 of 4.0K tokens -> within (2% of the window in tokens, or 8,000 chars when unknown; each line's file path counts; descriptions are shortened first, then skills omitted)
 ```
@@ -215,12 +217,12 @@ Added in 0.3.0. The agent runs it once, at the end of a session where tokenwrigh
 python tw.py note --saved 12k --why "log was 9,000 lines" --how "grep, then read 40 lines"
 ```
 
-<!-- outputs: skip (run by hand against 0.3.2; not in the saved verify output) -->
+<!-- outputs: skip (run by hand against 0.3.12; not in the saved verify output) -->
 ```text
 noted
 ```
 
-It stores nothing and sends nothing. The command line stays in the session transcript, and a cost report can read it from there. All three options are optional and none is checked: `--saved lots` also prints `noted` and exits 0. Skip the command when tokenwright did nothing.
+It stores nothing and sends nothing. The command line stays in the session transcript, and a cost report can read it from there. All three options are optional. Since 0.3.3 `--saved` must be a token count such as `12000`, `12k` or `1.5m`; `--saved lots` exits 2 with an error. Skip the command when tokenwright did nothing.
 
 ## hook
 

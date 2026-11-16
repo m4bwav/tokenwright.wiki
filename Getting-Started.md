@@ -21,7 +21,7 @@ python tw.py --version
 ```
 
 ```text
-0.3.2
+0.3.12
 ```
 
 Try `estimate` before you load a big file:
@@ -31,9 +31,9 @@ python tw.py estimate big.log notes.md
 ```
 
 ```text
-   10500  big.log
-       5  notes.md
-   10505  total (~tokens)
+   18261  big.log
+       8  notes.md
+   18269  total (~tokens)
 ```
 
 The count is characters divided by four. It ranks costs; it is not a bill.

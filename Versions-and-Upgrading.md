@@ -1,3 +1,43 @@
+## 0.3.12 (2026-11-16)
+
+- `tidy.py` (the catalog skill) estimates tokens at 2.3 characters a token, like `tw.py`. The Codex listing budget is still counted as bytes / 4, the way Codex counts it. The ST016 long-body warning now fires on bodies over about 11,500 characters, so it may flag more skills. Nothing to change when upgrading.
+
+## 0.3.11 (2026-11-16)
+
+- The skill bodies name `tw.py` by `${CLAUDE_SKILL_DIR}`, so the agent finds it on the first try. Before, a relative path failed with file not found in about one session in five. Nothing to change when upgrading.
+
+## 0.3.10 (2026-11-16)
+
+- The post hook sizes `Bash` output by stdout and stderr. A `sed` or script edit no longer raises a false big-output note. See [Hooks](Hooks). Nothing to change when upgrading.
+
+## 0.3.9 (2026-11-16)
+
+- `score` on a Copilot CLI session counts cached input once. Copilot's input count already includes cache reads and writes. Nothing to change when upgrading.
+
+## 0.3.8 (2026-11-16)
+
+- Token estimates use 2.3 characters a token, measured on current models' tool output, instead of 4. Every figure `tw.py` prints is about 1.7 times larger than before. The meter now speaks every 43,000 tokens, the same pace in characters as before. Compare old and new `score` figures with care.
+
+## 0.3.7 (2026-11-16)
+
+- The hook meter leaves subagent output out of the main session's count. Nothing to change when upgrading.
+
+## 0.3.6 (2026-11-16)
+
+- Docs: the skill no longer asks agents to run `tw.py note`. The command stays. Nothing to change when upgrading.
+
+## 0.3.5 (2026-11-16)
+
+- Docs: the habit "no re-read after own edit" is removed; Claude Code's own system prompt already says it. Nothing to change when upgrading.
+
+## 0.3.4 (2026-11-16)
+
+- `score` reads GitHub Copilot CLI sessions (`events.jsonl`). The cache rate line names current rates by model. `tidy.py` prints the plugin version. Nothing to change when upgrading.
+
+## 0.3.3 (2026-11-15)
+
+- `score` reads a session's subagent transcripts too; `--no-subagents` turns that off. The hook is about five times faster when off. `note --saved` must be a token count. See [Commands](Commands#score).
+
 ## 0.3.2 (2026-11-14)
 
 - `tw.py catalog budget` honours `SLASH_COMMAND_TOOL_CHAR_BUDGET`. Before, the override was ignored and `budget` could report the listing as over at 1% of the window. The output now names the source of the limit. See [Commands](Commands#catalog). Nothing to change when upgrading.
