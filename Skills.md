@@ -7,11 +7,7 @@ The hub. Use it when a session feels expensive, the context is filling, or you w
 3. **Script a process that repeats.**
 4. **Script what you solved the first time.**
 
-Its `references/` folder holds the habits catalogue, the Claude Code and API levers, and the waste vocabulary. The agent reads them only when it needs them.
-
-## tokenwright-script
-
-Use it when a job keeps coming back, or right after solving something fiddly. It turns the steps into a script with a dry run and a short result, so the next run costs one command. [`tw.py repeats`](Commands#repeats) finds candidates.
+Its `references/` folder holds the habits catalogue, the Claude Code and API levers, the waste vocabulary, and the scripting procedure with templates (`scripting.md`, `script-templates.md`; this was the tokenwright-script skill until 0.4.0). The agent reads them only when it needs them.
 
 ## tokenwright-skills
 

@@ -1,3 +1,11 @@
+## 0.4.0 (2026-11-17)
+
+tokenwright-script is cut. Two A/B runs of its value case showed no gain (same score, 19% more cost over 6 runs), while its description cost tokens in every session. Its checklist and templates moved to the hub as `references/scripting.md` and `references/script-templates.md`, read only when a script is being written. If you called the skill by name, ask for the tokenwright skill instead.
+
+## 0.3.13 to 0.3.15 (2026-11-16 to 2026-11-17)
+
+`tw.py skill` folds a finding repeated in three or more skills into one line (0.3.15). Skill bodies say `python3` on macOS and Linux (0.3.14). habits.md: when delegating to a subagent pays (0.3.13).
+
 ## 0.3.12 (2026-11-16)
 
 - `tidy.py` (the catalog skill) estimates tokens at 2.3 characters a token, like `tw.py`. The Codex listing budget is still counted as bytes / 4, the way Codex counts it. The ST016 long-body warning now fires on bodies over about 11,500 characters, so it may flag more skills. Nothing to change when upgrading.

@@ -110,7 +110,7 @@ python tw.py repeats s0.jsonl s1.jsonl s2.jsonl --top 1
 ```text
 3 transcripts scanned; 1 sequences repeat in >= 3 sessions
 
-3 sessions, 3 steps -> script candidate (see tokenwright-script):
+3 sessions, 3 steps -> script candidate (see tokenwright references/scripting.md):
     git status
     python -m unittest discover -s tests
     git push
