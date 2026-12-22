@@ -9,6 +9,8 @@ Setup
 Using it
 
 - [Commands](Commands)
+- [Command list: tw.py](Command-List)
+- [Command list: tidy.py](Command-List-Tidy)
 - [Hooks](Hooks)
 - [Skills](Skills)
 - [Works with](Works-With)
