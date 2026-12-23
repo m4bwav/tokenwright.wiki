@@ -12,8 +12,8 @@ Every token in an agent's context is sent again on each later turn. A file read 
 
 - [Getting started](Getting-Started): install it and run your first command.
 - [Commands](Commands): the `tw.py` commands in use, with real output.
-- [Command list: tw.py](Command-List): every command of `tw.py` 0.4.40 with its options, from the tool's own help.
-- [Command list: tidy.py](Command-List-Tidy): every command of `tidy.py` 0.4.40 with its options, from the tool's own help.
+- [Command list: tw.py](Command-List): every command of `tw.py` 0.4.41 with its options, from the tool's own help.
+- [Command list: tidy.py](Command-List-Tidy): every command of `tidy.py` 0.4.41 with its options, from the tool's own help.
 - [FAQ](FAQ): what the numbers mean and what they do not.
 
 ## Works with

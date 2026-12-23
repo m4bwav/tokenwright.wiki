@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `tw.py` 0.4.40, printed from the tool's own help.
+Every command of `tw.py` 0.4.41, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
@@ -52,6 +52,7 @@ Rank token sinks in a transcript
 
 ```text
 usage: tw.py score [-h] [--top TOP] [--json] [--no-subagents] [--compare N] [--window N]
+                   [--summary N]
                    [transcript]
 
 positional arguments:
@@ -64,6 +65,7 @@ options:
   --no-subagents  score the main transcript only
   --compare N     compare with the best of the newest N past sessions in the same project
   --window N      replay the session as if it compacted at N context tokens
+  --summary N     tokens a compaction leaves above the first request, for --window (default 18000)
 ```
 
 </details>

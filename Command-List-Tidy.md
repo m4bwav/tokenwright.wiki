@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `tidy.py` 0.4.40, printed from the tool's own help.
+Every command of `tidy.py` 0.4.41, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
