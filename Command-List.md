@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `tw.py` 0.4.42, printed from the tool's own help.
+Every command of `tw.py` 0.4.43, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
